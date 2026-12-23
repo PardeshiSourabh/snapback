@@ -13,8 +13,8 @@ requires-python = ">=3.11"
 dependencies = ["numpy>=2.0", "pandas>=2.2"]
 
 [project.optional-dependencies]
-chart = ["matplotlib>=3.9"]
-dev = ["matplotlib>=3.9", "mypy>=1.11", "pandas-stubs>=2.2", "pytest>=8", "ruff>=0.6"]
+backtest = ["matplotlib>=3.9", "statsmodels>=0.14.4"]
+dev = ["snapback[backtest]", "mypy>=1.11", "pandas-stubs>=2.2", "pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
 snapback = "snapback.cli:main"
@@ -36,5 +36,5 @@ strict = true
 files = ["src"]
 
 [[tool.mypy.overrides]]
-module = "matplotlib.*"
+module = ["matplotlib.*", "statsmodels.*"]
 ignore_missing_imports = true

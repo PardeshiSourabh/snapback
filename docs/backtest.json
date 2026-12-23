@@ -20,6 +20,7 @@
       "lead_days": 1,
       "average_miss_f": {
         "outlook": 3.981,
+        "arima": 4.108,
         "normal": 5.731,
         "last": 4.409
       },
@@ -72,6 +73,7 @@
       "lead_days": 2,
       "average_miss_f": {
         "outlook": 5.156,
+        "arima": 5.238,
         "normal": 5.731,
         "last": 6.145
       },
@@ -124,6 +126,7 @@
       "lead_days": 3,
       "average_miss_f": {
         "outlook": 5.482,
+        "arima": 5.533,
         "normal": 5.731,
         "last": 6.871
       },
@@ -176,6 +179,7 @@
       "lead_days": 5,
       "average_miss_f": {
         "outlook": 5.661,
+        "arima": 5.683,
         "normal": 5.731,
         "last": 7.402
       },
@@ -228,6 +232,7 @@
       "lead_days": 7,
       "average_miss_f": {
         "outlook": 5.718,
+        "arima": 5.72,
         "normal": 5.732,
         "last": 7.729
       },
@@ -280,6 +285,7 @@
       "lead_days": 10,
       "average_miss_f": {
         "outlook": 5.733,
+        "arima": 5.729,
         "normal": 5.731,
         "last": 8.023
       },
@@ -332,6 +338,7 @@
       "lead_days": 14,
       "average_miss_f": {
         "outlook": 5.727,
+        "arima": 5.73,
         "normal": 5.731,
         "last": 8.194
       },
@@ -384,6 +391,7 @@
       "lead_days": 21,
       "average_miss_f": {
         "outlook": 5.74,
+        "arima": 5.732,
         "normal": 5.732,
         "last": 8.776
       },
@@ -436,51 +444,61 @@
   "next_day_average_miss_f_by_city": {
     "atlanta": {
       "outlook": 3.78,
+      "arima": 3.945,
       "normal": 5.536,
       "last": 4.241
     },
     "charlotte": {
       "outlook": 4.302,
+      "arima": 4.393,
       "normal": 5.988,
       "last": 4.769
     },
     "chicago": {
       "outlook": 4.947,
+      "arima": 5.115,
       "normal": 7.416,
       "last": 5.463
     },
     "denver": {
       "outlook": 5.639,
+      "arima": 5.853,
       "normal": 7.489,
       "last": 6.318
     },
     "detroit": {
       "outlook": 4.686,
+      "arima": 4.814,
       "normal": 6.689,
       "last": 5.212
     },
     "houston": {
       "outlook": 4.07,
+      "arima": 4.181,
       "normal": 6.049,
       "last": 4.287
     },
     "miami": {
       "outlook": 2.27,
+      "arima": 2.295,
       "normal": 3.205,
       "last": 2.416
     },
     "new-york": {
       "outlook": 4.266,
+      "arima": 4.341,
       "normal": 5.682,
       "last": 4.82
     },
     "phoenix": {
       "outlook": 2.741,
+      "arima": 2.937,
       "normal": 4.894,
       "last": 3.119
     },
     "seattle": {
       "outlook": 3.109,
+      "arima": 3.204,
       "normal": 4.365,
       "last": 3.441
     }

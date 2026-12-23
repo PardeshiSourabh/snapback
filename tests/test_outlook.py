@@ -3,7 +3,9 @@ from datetime import date
 import numpy as np
 import pandas as pd
 import pytest
+from statsmodels.tsa.statespace.sarimax import SARIMAX
 
+from snapback.arima import ORDER, arima_departures
 from snapback.backtest import LEADS, replay, replay_energy, summarise
 from snapback.data import DataError
 from snapback.model import OutlookModel
@@ -79,3 +81,20 @@ def test_incomplete_recent_readings_are_refused(daily):
 def test_short_history_is_refused(daily):
     with pytest.raises(DataError, match="usable days"):
         build_outlook(daily.tail(200), date(2023, 1, 1), 1)
+
+
+def test_arima_matches_statsmodels_and_never_sees_the_future(daily):
+    departure = daily["tmax"] - daily["tmax"].mean()
+    train_end = pd.Timestamp("2021-12-31")
+    ours = arima_departures(departure, train_end, (1, 7))
+
+    train = departure[(departure.index > "2006-12-31") & (departure.index <= train_end)]
+    theirs = SARIMAX(train.to_numpy(), order=ORDER).fit(disp=False).forecast(7)
+    assert ours[1]["2022-01-01"] == pytest.approx(theirs[0], abs=1e-6)
+    assert ours[7]["2022-01-07"] == pytest.approx(theirs[6], abs=1e-6)
+
+    changed = departure.copy()
+    changed["2022-06-04":] += 40
+    again = arima_departures(changed, train_end, (7,))
+    assert again[7]["2022-06-10"] == ours[7]["2022-06-10"]
+    assert again[7]["2022-06-11"] != ours[7]["2022-06-11"]

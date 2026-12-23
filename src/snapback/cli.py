@@ -11,7 +11,6 @@ from pathlib import Path
 
 import pandas as pd
 
-from .backtest import replay, replay_energy, summarise
 from .data import DataError, add_readings, default_cache_dir, fetch, load
 from .outlook import HOT_F, DayOutlook, build_outlook
 from .stations import STATIONS
@@ -76,6 +75,8 @@ def _table(city: str, last: date, hot_f: float, days: list[DayOutlook]) -> str:
 
 
 def _replay_city(city: str, cache_dir: Path, years: range) -> tuple[pd.DataFrame, pd.DataFrame]:
+    from .backtest import replay, replay_energy
+
     daily = _load_city(city, cache_dir)
     return replay(city, daily, years), replay_energy(city, daily, years)
 
@@ -85,9 +86,12 @@ def _backtest(args: argparse.Namespace) -> None:
     if not years:
         raise DataError("--first-year must not be after --last-year")
     try:
+        from .backtest import summarise
         from .chart import draw_accuracy
     except ImportError as error:
-        raise DataError("The backtest draws a chart: run pip install '.[chart]'") from error
+        raise DataError(
+            "The backtest needs extra packages: run pip install '.[backtest]'"
+        ) from error
 
     with ProcessPoolExecutor() as pool:
         results = list(

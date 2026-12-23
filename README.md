@@ -52,6 +52,9 @@ That gave about 292,000 predictions to check against what really happened.
 
 - **Next day:** off by 4.0°F on average. Assuming "same as today" is off by 4.4°F, and assuming
   "normal for the time of year" is off by 5.7°F.
+- **Against ARIMA**, a standard forecasting method: 3.98°F against 4.11°F the next day, and ahead
+  in all ten cities. Snapback's edge comes from reading highs and lows together. From about a
+  week out, the two are level.
 - **Freezing nights:** warned the day before for 88% of them. One warning in four was a false
   alarm.
 - **Hot days (90°F+):** warned the day before for 92% of them. About three warnings in ten were
@@ -100,6 +103,7 @@ Cities: atlanta, charlotte, chicago, denver, detroit, houston, miami, new-york, 
 | `model.py` | Seasonal curve, one regression per lead time, spread from held-back years |
 | `outlook.py` | Turns the model into frost, heat and energy figures |
 | `backtest.py`, `chart.py` | Score past years and draw the chart above |
+| `arima.py` | The ARIMA(1,0,1) rival, run on the same departures from normal |
 | `cli.py`, `stations.py` | Command line and city list |
 
 ```bash
