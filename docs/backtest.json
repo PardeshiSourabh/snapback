@@ -1,0 +1,488 @@
+{
+  "first_date": "2021-01-01",
+  "last_date": "2025-12-31",
+  "cities": [
+    "atlanta",
+    "charlotte",
+    "chicago",
+    "denver",
+    "detroit",
+    "houston",
+    "miami",
+    "new-york",
+    "phoenix",
+    "seattle"
+  ],
+  "predictions": 292104,
+  "alert_chance": 0.3,
+  "by_lead": [
+    {
+      "lead_days": 1,
+      "average_miss_f": {
+        "outlook": 3.981,
+        "normal": 5.731,
+        "last": 4.409
+      },
+      "average_miss_degree_days": {
+        "outlook": 3.157,
+        "normal": 4.661,
+        "last": 3.509
+      },
+      "range_80_coverage": 0.8,
+      "frost": {
+        "events": 2619,
+        "outlook": {
+          "caught": 0.877,
+          "false_alarm_share": 0.25
+        },
+        "normal": {
+          "caught": 0.8,
+          "false_alarm_share": 0.329
+        },
+        "last": {
+          "caught": 0.78,
+          "false_alarm_share": 0.218
+        },
+        "brier": {
+          "outlook": 0.0381,
+          "normal": 0.0569
+        }
+      },
+      "heat": {
+        "events": 2862,
+        "outlook": {
+          "caught": 0.916,
+          "false_alarm_share": 0.292
+        },
+        "normal": {
+          "caught": 0.843,
+          "false_alarm_share": 0.356
+        },
+        "last": {
+          "caught": 0.803,
+          "false_alarm_share": 0.197
+        },
+        "brier": {
+          "outlook": 0.042,
+          "normal": 0.0575
+        }
+      }
+    },
+    {
+      "lead_days": 2,
+      "average_miss_f": {
+        "outlook": 5.156,
+        "normal": 5.731,
+        "last": 6.145
+      },
+      "average_miss_degree_days": {
+        "outlook": 4.164,
+        "normal": 4.661,
+        "last": 4.941
+      },
+      "range_80_coverage": 0.8,
+      "frost": {
+        "events": 2619,
+        "outlook": {
+          "caught": 0.834,
+          "false_alarm_share": 0.316
+        },
+        "normal": {
+          "caught": 0.8,
+          "false_alarm_share": 0.329
+        },
+        "last": {
+          "caught": 0.703,
+          "false_alarm_share": 0.295
+        },
+        "brier": {
+          "outlook": 0.0506,
+          "normal": 0.0569
+        }
+      },
+      "heat": {
+        "events": 2862,
+        "outlook": {
+          "caught": 0.878,
+          "false_alarm_share": 0.338
+        },
+        "normal": {
+          "caught": 0.843,
+          "false_alarm_share": 0.356
+        },
+        "last": {
+          "caught": 0.733,
+          "false_alarm_share": 0.267
+        },
+        "brier": {
+          "outlook": 0.0511,
+          "normal": 0.0575
+        }
+      }
+    },
+    {
+      "lead_days": 3,
+      "average_miss_f": {
+        "outlook": 5.482,
+        "normal": 5.731,
+        "last": 6.871
+      },
+      "average_miss_degree_days": {
+        "outlook": 4.442,
+        "normal": 4.661,
+        "last": 5.544
+      },
+      "range_80_coverage": 0.798,
+      "frost": {
+        "events": 2619,
+        "outlook": {
+          "caught": 0.812,
+          "false_alarm_share": 0.332
+        },
+        "normal": {
+          "caught": 0.8,
+          "false_alarm_share": 0.329
+        },
+        "last": {
+          "caught": 0.667,
+          "false_alarm_share": 0.331
+        },
+        "brier": {
+          "outlook": 0.0545,
+          "normal": 0.0569
+        }
+      },
+      "heat": {
+        "events": 2862,
+        "outlook": {
+          "caught": 0.868,
+          "false_alarm_share": 0.345
+        },
+        "normal": {
+          "caught": 0.843,
+          "false_alarm_share": 0.356
+        },
+        "last": {
+          "caught": 0.703,
+          "false_alarm_share": 0.297
+        },
+        "brier": {
+          "outlook": 0.054,
+          "normal": 0.0575
+        }
+      }
+    },
+    {
+      "lead_days": 5,
+      "average_miss_f": {
+        "outlook": 5.661,
+        "normal": 5.731,
+        "last": 7.402
+      },
+      "average_miss_degree_days": {
+        "outlook": 4.591,
+        "normal": 4.661,
+        "last": 6.005
+      },
+      "range_80_coverage": 0.796,
+      "frost": {
+        "events": 2619,
+        "outlook": {
+          "caught": 0.807,
+          "false_alarm_share": 0.337
+        },
+        "normal": {
+          "caught": 0.8,
+          "false_alarm_share": 0.329
+        },
+        "last": {
+          "caught": 0.632,
+          "false_alarm_share": 0.367
+        },
+        "brier": {
+          "outlook": 0.0565,
+          "normal": 0.0569
+        }
+      },
+      "heat": {
+        "events": 2862,
+        "outlook": {
+          "caught": 0.859,
+          "false_alarm_share": 0.349
+        },
+        "normal": {
+          "caught": 0.843,
+          "false_alarm_share": 0.356
+        },
+        "last": {
+          "caught": 0.683,
+          "false_alarm_share": 0.317
+        },
+        "brier": {
+          "outlook": 0.0558,
+          "normal": 0.0575
+        }
+      }
+    },
+    {
+      "lead_days": 7,
+      "average_miss_f": {
+        "outlook": 5.718,
+        "normal": 5.732,
+        "last": 7.729
+      },
+      "average_miss_degree_days": {
+        "outlook": 4.639,
+        "normal": 4.661,
+        "last": 6.236
+      },
+      "range_80_coverage": 0.793,
+      "frost": {
+        "events": 2619,
+        "outlook": {
+          "caught": 0.802,
+          "false_alarm_share": 0.334
+        },
+        "normal": {
+          "caught": 0.8,
+          "false_alarm_share": 0.329
+        },
+        "last": {
+          "caught": 0.615,
+          "false_alarm_share": 0.386
+        },
+        "brier": {
+          "outlook": 0.057,
+          "normal": 0.0569
+        }
+      },
+      "heat": {
+        "events": 2862,
+        "outlook": {
+          "caught": 0.85,
+          "false_alarm_share": 0.351
+        },
+        "normal": {
+          "caught": 0.843,
+          "false_alarm_share": 0.356
+        },
+        "last": {
+          "caught": 0.666,
+          "false_alarm_share": 0.334
+        },
+        "brier": {
+          "outlook": 0.0564,
+          "normal": 0.0575
+        }
+      }
+    },
+    {
+      "lead_days": 10,
+      "average_miss_f": {
+        "outlook": 5.733,
+        "normal": 5.731,
+        "last": 8.023
+      },
+      "average_miss_degree_days": {
+        "outlook": 4.657,
+        "normal": 4.661,
+        "last": 6.481
+      },
+      "range_80_coverage": 0.793,
+      "frost": {
+        "events": 2619,
+        "outlook": {
+          "caught": 0.801,
+          "false_alarm_share": 0.33
+        },
+        "normal": {
+          "caught": 0.8,
+          "false_alarm_share": 0.329
+        },
+        "last": {
+          "caught": 0.604,
+          "false_alarm_share": 0.398
+        },
+        "brier": {
+          "outlook": 0.0572,
+          "normal": 0.0569
+        }
+      },
+      "heat": {
+        "events": 2862,
+        "outlook": {
+          "caught": 0.846,
+          "false_alarm_share": 0.353
+        },
+        "normal": {
+          "caught": 0.843,
+          "false_alarm_share": 0.356
+        },
+        "last": {
+          "caught": 0.657,
+          "false_alarm_share": 0.343
+        },
+        "brier": {
+          "outlook": 0.0566,
+          "normal": 0.0575
+        }
+      }
+    },
+    {
+      "lead_days": 14,
+      "average_miss_f": {
+        "outlook": 5.727,
+        "normal": 5.731,
+        "last": 8.194
+      },
+      "average_miss_degree_days": {
+        "outlook": 4.656,
+        "normal": 4.661,
+        "last": 6.554
+      },
+      "range_80_coverage": 0.791,
+      "frost": {
+        "events": 2619,
+        "outlook": {
+          "caught": 0.801,
+          "false_alarm_share": 0.332
+        },
+        "normal": {
+          "caught": 0.8,
+          "false_alarm_share": 0.329
+        },
+        "last": {
+          "caught": 0.619,
+          "false_alarm_share": 0.384
+        },
+        "brier": {
+          "outlook": 0.0569,
+          "normal": 0.0569
+        }
+      },
+      "heat": {
+        "events": 2862,
+        "outlook": {
+          "caught": 0.843,
+          "false_alarm_share": 0.349
+        },
+        "normal": {
+          "caught": 0.843,
+          "false_alarm_share": 0.356
+        },
+        "last": {
+          "caught": 0.643,
+          "false_alarm_share": 0.357
+        },
+        "brier": {
+          "outlook": 0.057,
+          "normal": 0.0575
+        }
+      }
+    },
+    {
+      "lead_days": 21,
+      "average_miss_f": {
+        "outlook": 5.74,
+        "normal": 5.732,
+        "last": 8.776
+      },
+      "average_miss_degree_days": {
+        "outlook": 4.669,
+        "normal": 4.661,
+        "last": 7.067
+      },
+      "range_80_coverage": 0.792,
+      "frost": {
+        "events": 2619,
+        "outlook": {
+          "caught": 0.798,
+          "false_alarm_share": 0.333
+        },
+        "normal": {
+          "caught": 0.8,
+          "false_alarm_share": 0.329
+        },
+        "last": {
+          "caught": 0.582,
+          "false_alarm_share": 0.419
+        },
+        "brier": {
+          "outlook": 0.0572,
+          "normal": 0.0569
+        }
+      },
+      "heat": {
+        "events": 2862,
+        "outlook": {
+          "caught": 0.844,
+          "false_alarm_share": 0.35
+        },
+        "normal": {
+          "caught": 0.843,
+          "false_alarm_share": 0.356
+        },
+        "last": {
+          "caught": 0.616,
+          "false_alarm_share": 0.384
+        },
+        "brier": {
+          "outlook": 0.0573,
+          "normal": 0.0575
+        }
+      }
+    }
+  ],
+  "next_day_average_miss_f_by_city": {
+    "atlanta": {
+      "outlook": 3.78,
+      "normal": 5.536,
+      "last": 4.241
+    },
+    "charlotte": {
+      "outlook": 4.302,
+      "normal": 5.988,
+      "last": 4.769
+    },
+    "chicago": {
+      "outlook": 4.947,
+      "normal": 7.416,
+      "last": 5.463
+    },
+    "denver": {
+      "outlook": 5.639,
+      "normal": 7.489,
+      "last": 6.318
+    },
+    "detroit": {
+      "outlook": 4.686,
+      "normal": 6.689,
+      "last": 5.212
+    },
+    "houston": {
+      "outlook": 4.07,
+      "normal": 6.049,
+      "last": 4.287
+    },
+    "miami": {
+      "outlook": 2.27,
+      "normal": 3.205,
+      "last": 2.416
+    },
+    "new-york": {
+      "outlook": 4.266,
+      "normal": 5.682,
+      "last": 4.82
+    },
+    "phoenix": {
+      "outlook": 2.741,
+      "normal": 4.894,
+      "last": 3.119
+    },
+    "seattle": {
+      "outlook": 3.109,
+      "normal": 4.365,
+      "last": 3.441
+    }
+  }
+}
