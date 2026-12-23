@@ -117,3 +117,7 @@ Data: [NOAA Global Historical Climatology Network Daily](https://www.ncei.noaa.g
 
 This project grew out of a 2020 UNC Charlotte course project on weather anomalies by Sourabh
 Pardeshi, Mihir Vadeyar, Swapnil Bokil, Sahil Deshmukh and Shubham Gandhi.
+
+## Licence
+
+The code is available under the [MIT licence](LICENSE).
