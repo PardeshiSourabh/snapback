@@ -1,4 +1,4 @@
-"""Command line entry point."""
+"""Frost, heat and energy-demand outlooks for US cities."""
 
 import argparse
 import json
@@ -84,6 +84,11 @@ def _backtest(args: argparse.Namespace) -> None:
     years = range(args.first_year, args.last_year + 1)
     if not years:
         raise DataError("--first-year must not be after --last-year")
+    try:
+        from .chart import draw_accuracy
+    except ImportError as error:
+        raise DataError("The backtest draws a chart: run pip install '.[chart]'") from error
+
     with ProcessPoolExecutor() as pool:
         results = list(
             pool.map(partial(_replay_city, cache_dir=args.cache_dir, years=years), STATIONS)
@@ -92,8 +97,6 @@ def _backtest(args: argparse.Namespace) -> None:
     summary = summarise(rows, energy)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "backtest.json").write_text(json.dumps(summary, indent=2) + "\n")
-
-    from .chart import draw_accuracy
 
     draw_accuracy(summary, args.output / "accuracy.png")
     print(json.dumps(summary, indent=2))

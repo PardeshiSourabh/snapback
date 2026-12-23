@@ -1,4 +1,5 @@
 import json
+import sys
 
 import pytest
 
@@ -26,3 +27,10 @@ def test_table_output(capsys):
 def test_errors_are_one_line_with_nonzero_exit(capsys):
     assert cli.main(["forecast", "charlotte", "--start", "2024-01-01"]) == 1
     assert capsys.readouterr().err.startswith("error: Last reading is")
+
+
+def test_backtest_without_chart_support_explains_what_to_install(monkeypatch, capsys, tmp_path):
+    monkeypatch.setitem(sys.modules, "snapback.chart", None)
+    assert cli.main(["backtest", "--output", str(tmp_path)]) == 1
+    assert "pip install" in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())

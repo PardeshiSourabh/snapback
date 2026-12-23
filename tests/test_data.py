@@ -1,3 +1,4 @@
+import http.client
 import io
 import os
 import urllib.error
@@ -107,11 +108,14 @@ def test_fetch_retries_then_uses_cache_until_it_is_old(tmp_path, monkeypatch):
     assert [p.name for p in tmp_path.iterdir()] == ["X.csv"]
 
 
-def test_fetch_reports_failure(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    "failure", [urllib.error.URLError("offline"), http.client.IncompleteRead(b"offline")]
+)
+def test_fetch_reports_failure(tmp_path, monkeypatch, failure):
     def urlopen(url, timeout):
-        raise urllib.error.URLError("offline")
+        raise failure
 
     monkeypatch.setattr(data.urllib.request, "urlopen", urlopen)
     monkeypatch.setattr(data.time, "sleep", lambda _: None)
-    with pytest.raises(DataError, match="offline"):
+    with pytest.raises(DataError, match="Could not download"):
         fetch("X", tmp_path)

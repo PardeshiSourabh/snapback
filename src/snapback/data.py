@@ -1,5 +1,6 @@
 """Download, cache and clean daily station records from NOAA GHCN-Daily."""
 
+import http.client
 import os
 import tempfile
 import time
@@ -34,7 +35,7 @@ def fetch(station_id: str, cache_dir: Path, attempts: int = 3) -> Path:
             with urllib.request.urlopen(f"{BASE_URL}/{station_id}.csv", timeout=60) as response:
                 body = response.read()
             break
-        except OSError as error:
+        except (OSError, http.client.HTTPException) as error:
             if attempt == attempts - 1:
                 raise DataError(f"Could not download station {station_id}: {error}") from error
             time.sleep(2**attempt)

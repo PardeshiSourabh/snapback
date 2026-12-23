@@ -1,6 +1,6 @@
 # Snapback
 
-**How likely is a freeze, a hot day, or a high energy bill over the next few days?**
+**How likely is a freeze, a hot day, or heavy heating and cooling over the next few days?**
 
 Snapback answers that for ten US cities. It looks at what is normal for the time of
 year, checks how unusual the last few days have been, and gives the chance of each outcome
@@ -76,6 +76,8 @@ A warning here means the tool gave a chance of 30% or more.
 You need Python 3.11 or newer.
 
 ```bash
+git clone https://github.com/PardeshiSourabh/snapback.git
+cd snapback
 pip install .
 snapback forecast charlotte
 ```
@@ -106,8 +108,8 @@ ruff check . && ruff format --check . && mypy && pytest
 snapback backtest
 ```
 
-The backtest rewrites `docs/backtest.json` and `docs/accuracy.png`, the source of every figure
-in this README. To add a city, add its NOAA station ID to `stations.py`.
+The backtest rewrites `docs/backtest.json` and `docs/accuracy.png`, the source of every
+accuracy figure in this README. To add a city, add its NOAA station ID to `stations.py`.
 
 </details>
 
