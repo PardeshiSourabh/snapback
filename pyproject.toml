@@ -33,6 +33,7 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.mypy]
 strict = true
+untyped_calls_exclude = ["matplotlib"]
 files = ["src"]
 
 [[tool.mypy.overrides]]

@@ -15,6 +15,8 @@ from .data import DataError, add_readings, default_cache_dir, fetch, load
 from .outlook import HOT_F, DayOutlook, build_outlook
 from .stations import STATIONS
 
+EXAMPLE_CITY = "charlotte"
+
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="snapback", description=__doc__)
@@ -74,11 +76,14 @@ def _table(city: str, last: date, hot_f: float, days: list[DayOutlook]) -> str:
     return "\n".join(lines)
 
 
-def _replay_city(city: str, cache_dir: Path, years: range) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _replay_city(
+    city: str, cache_dir: Path, years: range
+) -> tuple[pd.DataFrame, pd.DataFrame, list[float]]:
     from .backtest import replay, replay_energy
+    from .explain import carried_over
 
     daily = _load_city(city, cache_dir)
-    return replay(city, daily, years), replay_energy(city, daily, years)
+    return replay(city, daily, years), replay_energy(city, daily, years), carried_over(daily, years)
 
 
 def _backtest(args: argparse.Namespace) -> None:
@@ -87,7 +92,8 @@ def _backtest(args: argparse.Namespace) -> None:
         raise DataError("--first-year must not be after --last-year")
     try:
         from .backtest import summarise
-        from .chart import draw_accuracy
+        from .chart import draw_all
+        from .explain import example, reliability
     except ImportError as error:
         raise DataError(
             "The backtest needs extra packages: run pip install '.[backtest]'"
@@ -97,12 +103,17 @@ def _backtest(args: argparse.Namespace) -> None:
         results = list(
             pool.map(partial(_replay_city, cache_dir=args.cache_dir, years=years), STATIONS)
         )
-    rows, energy = (pd.concat(part, ignore_index=True) for part in zip(*results, strict=True))
-    summary = summarise(rows, energy)
+    rows = pd.concat([r[0] for r in results], ignore_index=True)
+    summary = summarise(rows, pd.concat([r[1] for r in results], ignore_index=True))
+    fades = pd.DataFrame([r[2] for r in results])
+    summary["carried_over"] = [round(float(share), 3) for share in fades.mean()]
+    summary["reliability"] = reliability(rows)
+    example_history = _load_city(EXAMPLE_CITY, args.cache_dir)
+    summary["example"] = example(EXAMPLE_CITY, example_history, years[-1])
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "backtest.json").write_text(json.dumps(summary, indent=2) + "\n")
 
-    draw_accuracy(summary, args.output / "accuracy.png")
+    draw_all(summary, args.output)
     print(json.dumps(summary, indent=2))
 
 
